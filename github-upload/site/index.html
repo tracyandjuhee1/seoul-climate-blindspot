@@ -91,52 +91,98 @@ footer{margin-top:48px;padding:22px 0 36px;border-top:1px solid var(--line);font
 .slist div{padding:7px 12px;border-bottom:1px solid var(--line)}
 .slist div span{color:var(--sub);font-size:12px}
 @media(max-width:860px){.finder{grid-template-columns:1fr}#fmap{min-height:420px}}
+.nav a.cur{background:#7fd1c0;color:var(--teal)}
+.kr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.kr div{border-radius:14px;padding:16px 18px;background:var(--heat2);font-size:13.5px;color:var(--sub);line-height:1.5}
+.kr b{display:block;font-size:30px;line-height:1.15;color:var(--heat);margin-bottom:6px}
+.kr div.g{background:#e7f3e3}.kr div.g b{color:#2f6f2a}
+.concl{margin-top:16px;background:var(--teal);color:#fff;border-radius:12px;padding:16px 20px;font-size:16.5px;font-weight:600;line-height:1.6}
+.concl a{color:#7fd1c0}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.more a{display:block;border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--ink);background:var(--pale)}
+.more a b{display:block;font-size:18px;color:var(--teal);margin-bottom:4px}
+.more a span{font-size:14px;color:var(--sub)}
+@media(max-width:860px){.kr,.more{grid-template-columns:1fr 1fr}}
+.prob{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 4px}
+.prob div{background:var(--pale);border-radius:14px;padding:16px 18px;font-size:14px;color:var(--sub);line-height:1.5}
+.prob b{display:block;font-size:30px;color:var(--teal);line-height:1.15;margin-bottom:6px}
+.rq{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rq div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14.5px;line-height:1.55}
+.rq div b{display:block;font-size:12px;letter-spacing:.08em;color:var(--teal2);margin-bottom:4px}
+.rq div strong{display:block;font-size:17px;color:var(--teal);margin-bottom:6px;line-height:1.4}
+.rq div span{color:var(--sub);font-size:13.5px}
+.rq div.last{border-color:var(--heat);background:var(--heat2)}
+.impl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.impl div{background:var(--pale);border-radius:12px;padding:14px 16px;font-size:14.5px}
+.impl b{display:block;color:var(--teal);font-size:16px;margin-bottom:4px}
+@media(max-width:860px){.prob,.rq,.impl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><span><b>기후위기의 사각지대</b> · 스마트도시데이터분석 기말 프로젝트</span><span><a href="story.html">1부 이야기: 세 번 숨는 사람들</a><a href="proposal.pdf" target="_blank">제안서 PDF</a><a href="proposal.html">제안서 웹 버전</a></span></div></header>
+<header class="top"><div class="wrap"><span><b>기후위기의 사각지대</b> · 서울 폭염 사각지대 · 스마트도시데이터분석 기말 프로젝트</span><span class="nav"><a href="index.html" class="cur">분석 지도</a><a href="story.html">1부 이야기</a><a href="methods.html">방법·검증</a><a href="proposal.pdf" target="_blank">제안서 PDF</a></span></div></header>
 
 <div class="hero"><div class="wrap">
   <div class="k">HEAT VULNERABILITY &amp; COOLING SHELTERS · SEOUL 250m GRID</div>
   <h1>기후위기의 사각지대</h1>
-  <div class="s">서울 폭염 위험과 고령·저소득 취약성, 무더위쉼터 배치의 공간적 불일치</div>
-  <div class="q">폭염 위험이 높고 취약한 사람이 많은데, 주변에 누구나 쓸 수 있는 쉼터가 없는 곳은 어디일까?</div>
+  <div class="s">서울 폭염 취약지역과 대응역량(무더위쉼터·녹지)의 공간적 불일치</div>
+  <div class="q">폭염 취약성이 높은 곳에, 어르신이 실제로 기댈 수 있는 대응역량이 있는가?</div>
   <div class="flow">
-    <div><b>질문 1</b><strong>어디가 위험한가?</strong></div>
-    <div><b>질문 2</b><strong>누가 더 취약한가?</strong></div>
-    <div><b>질문 3</b><strong>주변에 쉼터가 있는가?</strong></div>
+    <div><b>RQ1 · 위험이 겹치는 곳</b><strong>뜨겁고 어르신 비율이 높은 곳은?</strong></div>
+    <div><b>RQ2 · 제도적 대응</b><strong>걸어갈 거리에 쓸 수 있는 쉼터가 있는가?</strong></div>
+    <div><b>RQ3 · 마지노선</b><strong>쉼터가 없다면, 나무 그늘이라도 있는가?</strong></div>
   </div>
 </div></div>
 
 <main class="wrap">
 
 <section>
-  <div class="eb">OVERVIEW</div>
-  <h2>세 질문으로 차례로 좁혀 간다</h2>
-  <p class="lead">서울 전역을 250m 격자(서울과 겹치는 10,124칸)로 나누고, 위험 → 취약성 → 쉼터 순서로 좁혀 간다. 행정동 평균이 아니라 격자 단위로 보기 때문에 동 안의 차이까지 드러난다. 고령인구 머릿수로는 잡히지 않는 곳은 행정동의 수급자·독거노인 비율로 보완한다.</p>
+  <div class="eb">1 · PROBLEM</div>
+  <h2>쉼터의 수는 충분해 보인다</h2>
+  <p class="lead">서울시는 여름마다 무더위쉼터를 지정한다. 2026년 목록에는 3,936곳이 있다. 숫자만 보면 충분하다. 그러나 수가 충분한 것과, 필요한 곳에 실제로 쓸 수 있는 형태로 있는 것은 다른 문제다.</p>
+  <div class="prob">
+    <div><b>70%</b>무더위쉼터 3,936곳 중 경로당 등 회원이용시설 (2,751곳)</div>
+    <div><b>9%</b>누구나 쓸 수 있는 쉼터 1,185곳 중 주말에도 여는 곳 (107곳)</div>
+    <div><b>84%</b>누구나 쓸 수 있는 쉼터 중 오후 6시 이전에 문을 닫는 곳</div>
+  </div>
+</section>
+
+<section>
+  <div class="eb">2 · QUESTIONS</div>
+  <h2>연구 질문</h2>
+  <p class="lead">폭염 취약성은 <b>노출</b>(얼마나 뜨거운가), <b>민감도</b>(누가 사는가), <b>대응역량</b>(대응할 수단이 있는가)으로 나눠 본다(IPCC 2007; Reid 외 2009). 우리는 노출과 민감도가 겹치는 곳에서 두 가지 대응역량을 차례로 확인했다.</p>
+  <div class="rq">
+    <div><b>RQ1 · 위험이 겹치는 곳</b><strong>노출과 민감도가 동시에 높은 곳은 어디인가?</strong><span>지표면온도 상위 20% ∩ 65세 이상 비율 상위 20%</span></div>
+    <div><b>RQ2 · 제도적 대응</b><strong>그곳에서 걸어갈 거리에 누구나 쓸 수 있는 쉼터가 있는가?</strong><span>주변 3×3 격자(약 750m) 안의 무더위쉼터. 목록상 쉼터와 실제로 쓸 수 있는 쉼터를 비교</span></div>
+    <div class="last"><b>RQ3 · 마지노선</b><strong>쉼터가 닿지 않는 그곳에, 언제든 쓸 수 있는 나무 그늘은 있는가?</strong><span>쉼터는 회원 자격·운영시간이 있지만 그늘에는 없다. 칸 안 녹지(NDVI) 비율 서울 하위 20%</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="eb">3 · METHOD</div>
+  <h2>250m 격자에서 지표를 차례로 겹친다</h2>
+  <p class="lead">서울을 250m 격자 10,124칸으로 나누고, 각 지표의 상위(또는 하위) 20%를 겹쳐 좁혀 갔다. 가중치를 주지 않는 분위 중첩 방식이다. 자료·기준과, 기준을 바꿔도 결과가 유지되는지는 <a href="methods.html">방법·검증</a>에 있다.</p>
   <table>
-    <tr><th></th><th class="heatc">지표</th><th>자료</th></tr>
-    <tr><td class="h">① 위험 <span class="note">노출</span></td><td>여름 지표면온도 상위 20%</td><td>Landsat 8/9, Google Earth Engine (2026.06~08) <span class="tag ok">확보</span></td></tr>
-    <tr><td class="h">② 취약성 <span class="note">민감도</span></td><td>00시 생활인구 중 65세 이상 <b>비율</b> 상위 20% (전체 100명 이상인 칸)</td><td>서울 생활인구 250m 격자 2026년 7월 31일 평균 <span class="tag ok">확보</span></td></tr>
-    <tr><td class="h">③ 쉼터 <span class="note">대응역량</span></td><td>주변 3×3 격자(약 750m)에 쉼터가 있는가</td><td>무더위쉼터 3,936개, 이 중 누구나 이용 가능 1,185개 <span class="tag ok">확보</span></td></tr>
-    <tr><td class="h">③ 녹지 <span class="note">대응역량</span></td><td>칸 안 나무·풀(NDVI 0.4 이상) 비율, 30m 위성</td><td>Landsat 8/9 NDVI, Google Earth Engine (2026.06~08) <span class="tag ok">확보</span></td></tr>
-    <tr><td class="h">+ 보완</td><td>주민 100명당 기초생활수급자·독거노인 상위 20% 행정동</td><td>서울시 기본통계 2025, 주민등록인구 2025, 행정동 경계 2025 <span class="tag ok">확보</span></td></tr>
-    <tr><td class="h">판정</td><td colspan="2">①·② 상위 격자인데 ③ 주변 3×3에 쉼터가 없음 = <b>사각지대 후보</b>. 기준을 상위 10·20·30%, 주변을 3×3·5×5로 바꿔 결과를 비교했다(아래 민감도).</td></tr>
+    <tr><th></th><th>지표</th><th>자료</th><th>기준</th></tr>
+    <tr><td class="h">노출</td><td>여름 지표면온도</td><td>Landsat 8/9 위성, 2026.06~08</td><td>상위 20%</td></tr>
+    <tr><td class="h">민감도</td><td>밤 12시 생활인구 중 65세 이상 비율</td><td>서울 생활인구 250m, 2026년 7월 평균</td><td>상위 20%</td></tr>
+    <tr><td class="h">대응역량 ①</td><td>누구나 쓸 수 있는 무더위쉼터</td><td>서울시 무더위쉼터 1,185곳 (전체 3,936곳)</td><td>주변 3×3에 없음</td></tr>
+    <tr><td class="h">대응역량 ②</td><td>칸 안 나무·풀 비율 (NDVI 0.4 이상)</td><td>Landsat 8/9 위성, 30m</td><td>하위 20%</td></tr>
+    <tr><td class="h">판정</td><td colspan="3">RQ1 칸 중 대응역량 ①이 없으면 <b>사각지대</b>, 그중 대응역량 ②까지 없으면 <b>마지노선이 없는 곳</b></td></tr>
   </table>
 </section>
 
 <section id="demo">
-  <div class="eb">DEMO · 결과 화면 미리보기</div>
-  <h2>버튼을 누를 때마다 질문의 답이 하나씩</h2>
-  <p class="lead">1→2→3 단계와 보완 단계를 차례로 눌러 보세요. 모든 지도는 실제 자료로 그렸다.</p>
+  <div class="eb">4 · RESULTS</div>
+  <h2>지도로 차례로 좁혀 보기</h2>
+  <p class="lead">1→4 단계를 차례로 눌러 보세요. 1·2는 RQ1, 3은 RQ2, 4는 RQ3의 답이다. 마지막 단계는 이 방법의 한계를 보여준다.</p>
   <div class="app">
     <div class="panel">
       <div class="steps" id="st">
-        <button data-s="1" class="on"><b>1</b>위험: 어디가 뜨거운가?</button>
-        <button data-s="2"><b>2</b>취약성: 누가 더 취약한가?</button>
-        <button data-s="3"><b>3</b>쉼터 확인: 주변에 쉼터가 있는가?</button>
-        <button data-s="5"><b>3+</b>녹지 확인: 나무 그늘은 있는가? (NDVI)</button>
-        <button data-s="4" id="st4"><b>+</b>보완: 혼자 살거나 형편이 어려운 이웃은?</button>
+        <button data-s="1" class="on"><b>1</b>RQ1 노출: 어디가 뜨거운가?</button>
+        <button data-s="2"><b>2</b>RQ1 민감도: 그중 어르신 비율이 높은 곳은?</button>
+        <button data-s="3"><b>3</b>RQ2 제도적 대응: 쓸 수 있는 쉼터가 있는가?</button>
+        <button data-s="5"><b>4</b>RQ3 마지노선: 나무 그늘이라도 있는가?</button>
+        <button data-s="4" id="st4"><b>+</b>논의: 고령 비율로도 안 보이는 이웃은?</button>
       </div>
       <div class="desc" id="desc"></div>
       <div class="legend" id="lg"></div>
@@ -147,8 +193,25 @@ footer{margin-top:48px;padding:22px 0 36px;border-top:1px solid var(--line);font
   </div>
 </section>
 
+<section id="results">
+  <div class="eb">4 · RESULTS</div>
+  <h2>질문별 답</h2>
+  <div class="kr" id="kr"></div>
+  <div class="concl" id="concl"></div>
+</section>
+
+<section>
+  <div class="eb">5 · CONCLUSION</div>
+  <h2>결론과 함의</h2>
+  <p class="lead">서울의 폭염 대응은 쉼터의 “수”로는 충분해 보이지만, 어르신이 걸어갈 거리에서 누구나 쓸 수 있는 쉼터로 세면 빈 곳이 크게 늘어난다. 그중 일부는 나무 그늘마저 없어, 제도가 닫히는 순간 기댈 곳이 없다. 이 결론은 기준·범위·기간·시간대·지표 정의를 바꿔도 유지됐다.</p>
+  <div class="impl">
+    <div><b>제도를 연다</b>폭염기에 회원제 경로당을 누구나 쓸 수 있게 열고, 주말·저녁 운영을 늘린다. 사각지대의 대부분이 이것만으로 줄어든다.</div>
+    <div><b>마지노선을 만든다</b>쉼터도 그늘도 없는 칸에는 그늘막·가로수 같은 언제나 열린 대응이 먼저 필요하다. 찾아봐 줄 가족이 없는 이웃은 공공이 먼저 찾아간다.</div>
+  </div>
+</section>
+
 <section id="finder">
-  <div class="eb">FIND · 우리 부모님 동네 찾아보기</div>
+  <div class="eb">결과물 · 우리 부모님 동네 찾아보기</div>
   <h2>우리 부모님 동네, 여름에 괜찮을까?</h2>
   <p class="lead">구와 동을 고르면 그 동네가 얼마나 뜨거운지, 어르신이 걸어갈 만한 거리에 누구나 쓸 수 있는 쉼터가 있는지 보여준다.</p>
   <div class="finder">
@@ -160,7 +223,8 @@ footer{margin-top:48px;padding:22px 0 36px;border-top:1px solid var(--line);font
       <div class="legend">
         <div><i style="background:#f1b29c"></i>고온 상위 20% 격자</div>
         <div><i style="background:#7a1f12"></i>고온 + 고령 비율 상위 20% 격자</div>
-        <div><i style="background:#fff;border:2px solid #1d2a30"></i>그중 주변에 누구나 쓰는 쉼터 없음</div>
+        <div><i style="background:#fff;border:2px solid #1d2a30"></i>그중 주변에 누구나 쓰는 쉼터 없음 (사각지대)</div>
+        <div><i style="background:#fff;border:3px solid #e0362c"></i>사각지대 + 녹지 하위 20% (마지노선 없음)</div>
         <div><i class="dot" style="background:#0f8a6a"></i>누구나 이용 가능한 쉼터</div>
         <div><i class="dot" style="background:#e39a7e"></i>회원이용시설 (경로당 등)</div>
       </div>
@@ -174,65 +238,12 @@ footer{margin-top:48px;padding:22px 0 36px;border-top:1px solid var(--line);font
 </section>
 
 <section>
-  <div class="eb">DATA &amp; INDICATORS</div>
-  <h2>데이터와 지표</h2>
-  <div class="grid2">
-    <div class="card heat"><h3 class="heatc">격자 단위 (250m)</h3><dl>
-      <dt>위험</dt><dd>Landsat 8/9 C2 L2 지표면온도, 2026년 6~8월 맑은 장면 중앙값 → 격자 중앙값 (Google Earth Engine)</dd>
-      <dt>취약성</dt><dd>서울 생활인구(OA-22784) 00시 65세 이상 ÷ 00시 전체 생활인구(2026년 7월 31일 평균). 사람이 거의 없는 칸은 비율이 튀어서 00시 인구 100명 이상인 칸만 쓴다. ‘*’(3명 이하 비식별)는 수업 방식대로 1.5명. 머릿수 기준·14시는 비교용</dd>
-      <dt>쉼터</dt><dd>무더위쉼터(OA-21065, 2026.09) 3,936개. 70%가 경로당 등 회원이용시설 → 누구나 이용 가능한 쉼터(1,185개)만 센 비교안</dd>
-      <dt>녹지</dt><dd>Landsat 8/9 NDVI(2026.06~08 중앙값, 30m). 칸 안 화소 중 NDVI 0.4 이상(나무·풀)의 비율. 그늘을 직접 잰 것은 아니고 녹지의 대리 지표다</dd>
-      <dt>해석 주의</dt><dd>지표면온도는 기온이 아니다. 00시 생활인구는 거주인구의 대리변수다. 쉼터는 대부분 평일 낮에만 연다.</dd></dl></div>
-    <div class="card" style="background:#efeaf7"><h3 style="color:#5b3a8c">행정동 단위 (보완)</h3><dl>
-      <dt>왜</dt><dd>격자의 고령 비율은 “누가 사는가”만 본다. 같은 어르신이라도 혼자 사는지, 생계가 어려운지는 알 수 없고, 00시 인구 100명 미만인 칸은 아예 빠진다.</dd>
-      <dt>지표</dt><dd>주민 100명당 기초생활수급자, 주민 100명당 독거노인 (2025 서울시 기본통계 ÷ 2025 주민등록인구). 둘 중 하나라도 상위 20%면 취약 동</dd>
-      <dt>경계</dt><dd>SGIS 행정동 경계 2025.06.30 (426개 동). 신설동·용두동은 용신동으로 합산</dd>
-      <dt>해석 주의</dt><dd>동 안의 모든 격자에 같은 값을 준다. 큰 동은 비율이 희석된다(영등포동 쪽방촌).</dd></dl></div>
+  <div class="eb">MORE</div>
+  <h2>더 보기</h2>
+  <div class="more">
+    <a href="story.html"><b>1부 이야기 · 세 번 숨는 사람들 →</b><span>이 결과를 동네 사례와 함께 이야기로 풀었다. 공간에, 머릿수에, 제도에 숨는 사람들.</span></a>
+    <a href="methods.html"><b>방법·검증 →</b><span>자료와 지표 정의, 기준(10·20·30%, 3×3·5×5, 7일·31일, 00시·14시, 머릿수·비율)을 바꿨을 때의 결과, 30m 위성 분석, 한계.</span></a>
   </div>
-</section>
-
-<section>
-  <div class="eb">SENSITIVITY</div>
-  <h2>기준을 바꿔도 결과가 유지될까?</h2>
-  <p class="lead">상위 20%와 3×3은 우리가 정한 기준이다. 기준을 10·20·30%, 주변을 3×3·5×5로 바꿔 다시 셌다.</p>
-  <table id="sens"></table>
-  <p class="lead" id="sensnote" style="margin-top:12px"></p>
-  <h3 style="font-size:18px;color:var(--teal);margin:22px 0 8px">250m 칸 안을 30m로 들여다보면?</h3>
-  <table id="sens4"></table>
-  <p class="lead" id="sensnote4" style="margin-top:12px"></p>
-  <h3 style="font-size:18px;color:var(--teal);margin:22px 0 8px">그 칸들에는 나무와 풀이 있을까? (NDVI)</h3>
-  <table id="sens5"></table>
-  <p class="lead" id="sensnote5" style="margin-top:12px"></p>
-  <h3 style="font-size:18px;color:var(--teal);margin:22px 0 8px">머릿수로 세면? (11.23 면담 전 기준)</h3>
-  <table id="sens3"></table>
-  <p class="lead" id="sensnote3" style="margin-top:12px"></p>
-  <h3 style="font-size:18px;color:var(--teal);margin:22px 0 8px">기간과 시간대를 바꾸면?</h3>
-  <table id="sens2"></table>
-  <p class="lead" id="sensnote2" style="margin-top:12px"></p>
-</section>
-
-<section>
-  <div class="eb">METHODS FROM CLASS</div>
-  <h2>수업에서 배운 방법을 이렇게 쓴다</h2>
-  <div class="methods">
-    <div><b>10.12 · 10.26</b><strong>생활인구 분석</strong>00시 고령 생활인구를 취약성 지표로. 비식별값(‘*’)과 추정치 한계를 함께 기록</div>
-    <div><b>10.19 · 11.02</b><strong>지표 설계</strong>지표마다 계산식·분석 단위·“값이 높으면 무엇을 뜻하는가”를 정의하고 상위 % 기준으로 분류</div>
-    <div><b>10.26 · 11.02</b><strong>공간데이터 · 접근성</strong>좌표계(EPSG:5179) 통일, 격자·행정동 공간결합. 경계 효과를 줄이려 격자 내와 3×3 기준을 함께 사용</div>
-    <div><b>11.16</b><strong>위성영상 (GEE)</strong>Landsat 열적외선으로 여름 지표면온도 합성, 구름·그림자 제거 후 격자별 집계</div>
-  </div>
-</section>
-
-<section>
-  <div class="eb">PLAN</div>
-  <h2>일정과 결과물</h2>
-  <div class="tl">
-    <div><b>11.23</b>제안서 발표, 교수님 면담</div>
-    <div class="now"><b>11.29~30</b>보완 지표(수급자·독거노인), 민감도 분석</div>
-    <div><b>12.06</b>생활인구 7월 31일 확장·14시 비교, “우리 부모님 동네 찾아보기”, 1부 스토리</div>
-    <div><b>12.14</b>결과 발표 (확인 필요)</div>
-  </div>
-  <p class="lead" style="margin-top:14px">결과물: 1부 스토리 “세 번 숨는 사람들”과 2부 동네 찾아보기로 구성한 웹페이지(Cloudflare), 행정동별 사각지대 요약표, GitHub의 분석 코드. 원자료는 용량과 재배포 문제로 올리지 않고 출처만 기록한다.</p>
-  <div class="warn"><b>해석 원칙</b> · 결과는 실제 피해 장소의 확정이 아니라 “공개자료로 추정한 상대적 취약지역”이다. 주변 쉼터 유무는 이동거리·수용능력·운영시간을 뜻하지 않으며, 자료마다 기준시점이 다르다(지표면온도·생활인구 2026 여름, 쉼터 2026.09, 수급자·독거노인·주민등록인구 2025).</div>
 </section>
 
 </main>
@@ -246,6 +257,7 @@ footer{margin-top:48px;padding:22px 0 36px;border-top:1px solid var(--line);font
 <script src="data/lst30.js"></script>
 <script src="data/ndvi30.js"></script>
 <script>
+
 const map=L.map('map',{preferCanvas:true,zoomSnap:.25}).setView([37.5565,126.99],10.75);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19,className:'gray'}).addTo(map);
 const R=L.canvas({padding:.3});
@@ -278,8 +290,8 @@ const T={
      lg:[['#f1b29c','고온 상위 20%'],['#7a1f12',`고온 + 고령 비율 상위 20% (${D.heat_stats.both}칸)`]]},
   3:{t:'그 주변에 무더위쉼터가 있을까?',live:1,d:'',say:'“이런 지역 주변에 쉼터가 있는지, 실제로 누구나 쓸 수 있는 쉼터인지 확인합니다.”',
      lg:[['#0f8a6a','누구나 이용 가능한 쉼터 (1,185개)','dot'],['#e39a7e','회원이용시설 (경로당 등, 2,751개)','dot'],['#7a1f12','고온 + 고령 상위 격자'],['#1d2a30','주변 3×3에 쉼터 없음 (검은 테두리)']]},
-  5:{t:'나무 그늘은 있을까? (위성 NDVI)',live:1,d:'',say:'“쉼터뿐 아니라 동네에 나무와 풀이 있는지도 위성으로 확인합니다.”',
-     lg:[['#1f6b2a','NDVI 0.6 이상 (숲)'],['#9ccf8a','0.4~0.5 (나무·풀)'],['#efe3c2','0.2~0.3'],['#8c6d31','0.1 미만 (건물·도로)'],['#7a1f12','고온 + 고령 비율 상위 격자 (테두리)'],['#1d2a30','그중 누구나 쓰는 쉼터 없음 (굵은 테두리)']]},
+  5:{t:'RQ3 마지노선: 나무 그늘이라도 있을까?',live:1,d:'',say:'“쉼터가 닫혀도 기댈 수 있는 나무 그늘이 있는지, 위성으로 확인합니다.”',
+     lg:[['#1f6b2a','NDVI 0.6 이상 (숲)'],['#9ccf8a','0.4~0.5 (나무·풀)'],['#efe3c2','0.2~0.3'],['#8c6d31','0.1 미만 (건물·도로)'],['#1d2a30','사각지대 (쉼터 없음, 테두리)'],['#e0362c','마지노선이 없는 곳 (쉼터·녹지 모두 없음)']]},
   4:{t:'비율로도 안 보이는 이웃',live:1,d:'',say:'“어르신 비율만으로는 보이지 않는 저소득·독거 동네를, 수급자·독거노인 비율로 다시 찾습니다.”',
      lg:[['#5b3a8c','수급자·독거노인 비율 둘 다 상위 20%'],['#a993cf','둘 중 하나만 상위 20%'],['#d4553a','그 동 안의 고온 상위 20% 격자'],['#1d2a30','주변 3×3에 쉼터 없음 (검은 테두리)'],['#f2c14e','쪽방촌 5곳 (대략 위치)','dot']]}}
 };
@@ -292,9 +304,9 @@ function render(){
     d=`무더위쉼터 3,936개의 실제 위치. 고온·고령 상위 격자 ${D.heat_stats.both}칸 중 <b>주변 3×3 격자에 쉼터가 없는 곳은 ${n}칸</b>${outOnlyHeat?' (누구나 이용 가능한 쉼터만 셀 때)':''}이다. 쉼터의 70%(2,751개)가 경로당 등 회원이용시설이라, 비교안을 켜면 빈 곳이 ${D.heat_stats.both_nosh}칸에서 ${D.heat_stats.both_noopen}칸으로 늘어난다.`}
   if(hz==='heat'&&st===4){const n=D.heat_pop.features.filter(f=>HW.has(f.properties.CELL_ID)&&(outOnlyHeat?f.properties.sh33o:f.properties.sh33)===0).length;
     const caught=DS.jjokbang.filter(j=>j.recip_top||j.solo_top).length;
-    d=`2단계의 고령 비율은 어르신이 얼마나 사는지만 보고, 그분들이 혼자 사는지·생계가 어려운지는 알려주지 않는다. 00시 인구 100명 미만인 칸은 아예 빠진다. 그래서 행정동 426곳의 <b>주민 100명당 기초생활수급자</b>(상위 20%: ${DS.q_recip}명 이상)와 <b>주민 100명당 독거노인</b>(상위 20%: ${DS.q_solo}명 이상)을 보완 지표로 썼다. 둘 중 하나라도 상위 20%인 ‘취약 동’은 ${DS.weak}곳이다. 그 안의 고온 격자는 ${DS.hot_weak}칸이고, 그중 <b>주변 3×3에 쉼터가 없는 곳은 ${n}칸</b>${outOnlyHeat?' (누구나 이용 가능한 쉼터만 셀 때)':''}이다. 쪽방촌 5곳 중 ${caught}곳이 취약 동으로 잡혔다(영등포동은 동이 커서 비율이 희석됨). 자료: 2025 서울시 기본통계(수급자·독거노인), 2025 주민등록인구. 동 안의 모든 격자에 같은 값을 준다는 한계가 있다.`}
+    d=`고령 비율은 어르신이 얼마나 사는지만 알려줄 뿐, 혼자 사는지·형편이 어려운지는 알려주지 않는다. 그래서 행정동의 <b>주민 100명당 수급자·독거노인</b>이 서울 상위 20%인 ‘취약 동’ ${DS.weak}곳을 표시했다. 그 안의 고온 격자 ${DS.hot_weak}칸 중 <b>주변 3×3에 쉼터가 없는 곳은 ${n}칸</b>${outOnlyHeat?' (누구나 이용 가능한 쉼터만 셀 때)':''}이다. 쪽방촌이 있는 동 5곳 중 ${caught}곳이 취약 동이다.`}
   if(st===5){const N=D.ndvi30,a=N.summary[0],b=N.summary[2],c=N.summary[3];
-    d=`Landsat 8/9 위성의 2026년 여름 식생지수(NDVI, 30m). 초록이 짙을수록 나무·풀이 많다. 서울 격자는 칸 안의 절반(${a['녹지화소비율_중앙값']}%)이 나무·풀이지만, 고온+고령 비율 상위 ${b['격자']}칸은 <b>${b['녹지화소비율_중앙값']}%</b>뿐이다. 주변에 누구나 쓰는 쉼터가 없는 ${c['격자']}칸 중 <b>${N.triple}칸</b>은 녹지도 서울 하위 20%다. NDVI와 지표면온도의 상관계수는 ${N.r}.`}
+    d=`쉼터는 회원 자격과 운영시간이 있지만, 나무 그늘은 언제나 열려 있다. 쉼터가 닿지 않는 곳에서 그늘은 어르신의 마지막 방어선이다. 위성 식생지수(NDVI, 30m)로 보면 서울 격자는 칸 안의 ${a['녹지화소비율_중앙값']}%가 나무·풀이지만, RQ1의 ${b['격자']}칸은 ${b['녹지화소비율_중앙값']}%뿐이다. 사각지대 ${c['격자']}칸 중 <b>${N.triple}칸은 녹지마저 서울 하위 20%</b>다. 쉼터도 그늘도 없는, 마지노선이 없는 곳이다.`}
   document.getElementById('desc').innerHTML=`<h4>${c.t}</h4>${badge}<div style="margin-top:6px">${d}</div><div class="say">${c.say}</div>`;
   document.getElementById('lg').innerHTML=c.lg.map(x=>`<div><i class="${x[2]||''}" style="background:${x[0]};${x[1].includes('테두리')?'background:#fff;border:2px solid '+x[0]:''}"></i>${x[1]}</div>`).join('');
   const ow=document.getElementById('optw'),o=document.getElementById('opt');
@@ -308,7 +320,7 @@ function render(){
     if(st===3){add(L_popTop);add(heatGap());add(shelterLayer())}
     if(st===4){add(L_dong);add(hotWeak());add(jjLayer())}
     if(st===5){add(L.imageOverlay('data/ndvi30.png',D.ndvi30.bounds,{opacity:.9,interactive:false}));
-      add(L.geoJSON(D.heat_pop,{renderer:R,filter:f=>f.properties.both,style:f=>{const g=f.properties.sh33o===0;return{color:g?'#1d2a30':'#7a1f12',weight:g?2.5:1.5,fill:true,fillOpacity:0}}})
+      add(L.geoJSON(D.heat_pop,{renderer:R,filter:f=>f.properties.both&&f.properties.sh33o===0,style:f=>{const z=f.properties.bare;return{color:z?'#e0362c':'#1d2a30',weight:z?3:2,fill:true,fillColor:'#e0362c',fillOpacity:z?.8:0}}})
         .bindTooltip(l=>{const q=l.feature.properties;return tip(l)+'<br>칸 안 나무·풀 '+(q.green!=null?Math.round(q.green*100)+'%':'-')}))}
   }
 }
@@ -316,31 +328,15 @@ document.querySelectorAll('#st button').forEach(b=>b.onclick=()=>{st=+b.dataset.
 document.getElementById('opt').onchange=e=>{outOnlyHeat=e.target.checked;render()};
 const m=location.hash.match(/heat-(\d)/);if(m)st=Math.min(5,+m[1]);
 render();
-(function(){const G=D.sens.grid,W=D.sens.dong;
-  document.getElementById('sens').innerHTML='<tr><th>상위</th><th>경계 (지표면온도 · 고령 비율)</th><th>주변</th><th>고온+고령 격자</th><th>쉼터 없음 (전체)</th><th>쉼터 없음 (누구나 이용)</th></tr>'+
-   G.map(r=>`<tr${r.top==='20%'&&r.nb.startsWith('3')?' style="background:#fdf2e3;font-weight:600"':''}><td class="h">${r.top}</td><td>${r.lst_cut}℃ · ${r.old_cut}%</td><td>${r.nb}</td><td>${r.both.toLocaleString()}</td><td>${r.gap_all}</td><td>${r.gap_open}</td></tr>`).join('');
-  const t=G.filter(r=>r.nb.startsWith('3'));
-  document.getElementById('sensnote').innerHTML=`<b>읽는 법</b> · 3×3 기준에서는 상위 10·20·30% 어느 기준이든 회원제 경로당을 빼면 빈 곳이 크게 늘어난다(${t.map(r=>r.gap_all+'→'+r.gap_open).join(', ')}칸). 그래서 “쉼터 수는 충분해 보이지만 누구나 쓸 수 있는 쉼터는 부족하다”는 결론은 기준과 관계없이 유지된다. 반면 주변을 5×5(약 1.25km)로 넓히면 빈 곳이 거의 사라진다. 즉 사각지대는 “1km 안에 쉼터가 전혀 없는 곳”이 아니라 “고령자가 걸어갈 만한 거리 안에 쓸 수 있는 쉼터가 없는 곳”이다. 보완 지표는 상위 10·20·30%에서 쪽방촌 5곳 중 각각 ${W.map(r=>r.jjok.split('/')[0]).join('·')}곳을 잡았다(취약 동 ${W.map(r=>r.weak).join('·')}곳).`;
-  const P=D.sens.pop;if(P&&P.length){
-   document.getElementById('sens2').innerHTML='<tr><th>설정</th><th>고령 경계</th><th>고온+고령 격자</th><th>쉼터 없음 (전체)</th><th>쉼터 없음 (누구나 이용)</th><th>기존 7일 결과와 겹침</th></tr>'+
-    P.map((r,i)=>`<tr${i===2?' style="background:#fdf2e3;font-weight:600"':''}><td>${r['설정']}${i===2?' ← 지금 지도':''}</td><td>${r['경계_비율']}</td><td>${r['고온고령']}</td><td>${r['쉼터없음_전체']}</td><td>${r['쉼터없음_누구나']}</td><td>${i?r['기존7일과겹침']+'칸 · 사각지대 '+r['기존7일사각지대겹침']+'칸':'-'}</td></tr>`).join('');
-   const a=P[0],c=P[2],d=P[3];
-   document.getElementById('sensnote2').innerHTML=`<b>읽는 법</b> · 7일에서 7월 한 달(31일)로 늘려도 사각지대 ${a['쉼터없음_누구나']}칸 중 ${c['기존7일사각지대겹침']}칸이 그대로 남았다. ‘*’를 0 대신 1.5로 채워도 결과는 거의 같다. 낮 2시 인구로 바꾸면 고온+고령 격자는 ${d['고온고령']}칸이 되고, 그중 ${d['쉼터없음_누구나']}칸은 주변에 누구나 쓸 수 있는 쉼터가 없다. 7일 밤 기준 사각지대 ${a['쉼터없음_누구나']}칸 중 ${d['기존7일사각지대겹침']}칸은 낮에도 사각지대다.`}
-  const LS=D.lst30.summary;if(LS){
-   document.getElementById('sens4').innerHTML='<tr><th>격자 묶음</th><th>칸 수</th><th>칸 안 온도 차이 (상위10%−하위10% 화소, 중앙값)</th><th>칸 안 가장 뜨거운 화소 (중앙값)</th><th>칸 안 45℃ 이상 화소 비율 (중앙값)</th></tr>'+
-    LS.map(r=>`<tr><td>${r['구분']}</td><td>${r['격자'].toLocaleString()}</td><td>${r['칸안_온도차_중앙값']}℃ (상위 10% 칸은 ${r['칸안_온도차_상위10']}℃ 이상)</td><td>${r['칸안_최고온도_중앙값']}℃</td><td>${r['칸안_45도이상_비율_중앙값']}%</td></tr>`).join('');
-   const s0=LS[0],s2=LS[2],s4=LS[4];
-   document.getElementById('sensnote4').innerHTML=`<b>읽는 법</b> · 250m 칸 하나 안에서도 30m 화소끼리 보통 ${s0['칸안_온도차_중앙값']}℃, 차이가 큰 칸은 ${s0['칸안_온도차_상위10']}℃ 이상 차이가 난다. 다만 고온+고령 칸은 칸 안 차이가 ${s2['칸안_온도차_중앙값']}℃로 작다. 칸 전체가 고르게 뜨겁다는 뜻이라, 250m로 묶어도 이 칸들의 판정은 크게 흔들리지 않는다. 반대로 칸 전체로는 고온이 아니지만 칸 안 일부(20% 이상)가 45℃를 넘고 어르신 비율이 높은 칸이 ${s4['격자']}칸 있다. 250m 평균에 묻힌 뜨거운 거리다. 찾아보기 화면에서 “30m 지표면온도 겹쳐 보기”를 켜면 칸 안을 볼 수 있다.`}
-  const NV=D.ndvi30;if(NV){
-   document.getElementById('sens5').innerHTML='<tr><th>격자 묶음</th><th>칸 수</th><th>평균 NDVI</th><th>칸 안 나무·풀 화소 비율 (중앙값)</th><th>녹지 하위 20% 칸</th></tr>'+
-    NV.summary.map(r=>`<tr><td>${r['구분']}</td><td>${r['격자'].toLocaleString()}</td><td>${r['평균NDVI']}</td><td>${r['녹지화소비율_중앙값']}%</td><td>${r['녹지하위20_칸'].toLocaleString()}칸 (${r['녹지하위20_비율']}%)</td></tr>`).join('');
-   const a=NV.summary[0],b=NV.summary[2],c=NV.summary[3];
-   document.getElementById('sensnote5').innerHTML=`<b>읽는 법</b> · 서울 전체 격자는 칸 안의 절반(${a['녹지화소비율_중앙값']}%)이 나무·풀이지만, 고온+고령 칸은 ${b['녹지화소비율_중앙값']}%뿐이다. 이 칸들의 ${b['녹지하위20_비율']}%가 서울에서 녹지가 가장 적은 20%에 든다. 사각지대 ${c['격자']}칸 중 ${NV.triple}칸은 쉼터도, 나무 그늘도 부족한 곳이다. (NDVI와 지표면온도의 상관계수 ${NV.r}: 초록이 많을수록 시원하다.)`}
-  const RC=D.sens.ratio;if(RC&&RC.length){
-   document.getElementById('sens3').innerHTML='<tr><th>취약성 기준</th><th>경계</th><th>고온+고령 격자</th><th>쉼터 없음 (전체 → 누구나 이용)</th><th>머릿수 기준과 겹침</th></tr>'+
-    RC.map(r=>`<tr${r['기준'].includes('지금')?' style="background:#fdf2e3;font-weight:600"':''}><td>${r['기준']}${r['최소인구']!=='-'?' · 인구 '+r['최소인구']:''}</td><td>${r['경계']}</td><td>${r['고온고령']}</td><td>${r['쉼터없음_전체']} → ${r['쉼터없음_누구나']}</td><td>${r['머릿수와겹침']}</td></tr>`).join('');
-   const c0=RC[0],c1=RC.find(r=>r['기준'].includes('지금'));
-   document.getElementById('sensnote3').innerHTML=`<b>읽는 법</b> · 머릿수로 세면 고온+고령 격자가 ${c0['고온고령']}칸이지만, 주로 사람이 아주 많은 칸이 잡힌다(평균 00시 인구 약 3,100명, 고령 비율 24.8%로 서울 평균 22.0%와 큰 차이가 없음). 비율 기준 칸은 평균 약 1,800명, 고령 비율 31.0%다. 비율로 바꾸면 ${c1['고온고령']}칸으로 줄고, 사각지대 위치도 상당 부분 바뀐다(${c1['머릿수와겹침']} 겹침). 그래도 회원제 쉼터를 빼면 빈 곳이 크게 늘어난다는 결론(${c1['쉼터없음_전체']}→${c1['쉼터없음_누구나']}칸)은 두 기준 모두에서 같다.`}
+
+// ---------- 핵심 결과 ----------
+(function(){const H=D.heat_stats,N=D.ndvi30,c=N.summary[3],b=N.summary[2],a=N.summary[0];
+  document.getElementById('kr').style.gridTemplateColumns='repeat(3,1fr)';
+  document.getElementById('kr').innerHTML=
+   `<div><b>${H.both}칸</b><strong style="color:var(--teal)">RQ1</strong> 뜨겁고(지표면온도 상위 20%) 어르신 비율도 높은(상위 20%) 격자. 머릿수로 세면 사람이 많을 뿐인 칸이 섞여, 비율로 정의했다.</div>`+
+   `<div><b>${H.both_nosh} → ${H.both_noopen}칸</b><strong style="color:var(--teal)">RQ2 · 사각지대</strong> 걸어갈 거리에 쉼터가 없는 칸. 쉼터 목록 그대로 세면 ${H.both_nosh}칸이지만, 누구나 쓸 수 있는 쉼터만 세면 ${H.both_noopen}칸이다.</div>`+
+   `<div style="background:#fbe0dc;border:2px solid #e0362c"><b>${N.triple}칸</b><strong style="color:#a8261c">RQ3 · 마지노선이 없는 곳</strong> 사각지대 중 녹지마저 서울 하위 20%인 칸. RQ1 칸의 나무·풀은 ${b['녹지화소비율_중앙값']}%로 서울(${a['녹지화소비율_중앙값']}%)의 7분의 1이다.</div>`;
+  document.getElementById('concl').innerHTML=`${H.both}칸 → ${H.both_noopen}칸 → ${N.triple}칸. 뜨겁고 어르신이 많은 곳에서, 쓸 수 있는 쉼터가 없는 곳으로, 그늘마저 없는 곳으로 좁혀진다. 기준을 바꿔도 이 흐름은 유지됐다(<a href="methods.html#robust">강건성 검증</a>).`;
 })();
 if(m)document.getElementById('demo').scrollIntoView();
 // ---------- 우리 부모님 동네 찾아보기 ----------
@@ -373,7 +369,8 @@ if(m)document.getElementById('demo').scrollIntoView();
     // 판정
     let lvl,msg;const hs=hot.length/Math.max(n,1),who=`${p.recip_top?'기초생활수급자':''}${p.recip_top&&p.solo_top?'·':''}${p.solo_top?'독거노인':''}`;
     const weakTxt=` 이 동은 주민 대비 <b>${who} 비율이 서울 상위 20%</b>예요. 격자의 어르신 비율만으로는 드러나지 않는, 혼자 살거나 생계가 어려운 이웃이 많을 수 있어요.`;
-    if(gapO.length){lvl='주의가 필요해요';msg=`뜨겁고 어르신 비율이 높은데, 걸어갈 만한 거리(약 750m)에 <b>누구나 쓸 수 있는 쉼터가 없는 곳이 ${gapO.length}칸</b> 있어요.`+(p.weak?weakTxt:'')}
+    const lastO=gapO.filter(c=>c.properties.bare);
+    if(gapO.length){lvl=lastO.length?'마지노선이 없는 곳이 있어요':'주의가 필요해요';msg=`뜨겁고 어르신 비율이 높은데, 걸어갈 만한 거리(약 750m)에 <b>누구나 쓸 수 있는 쉼터가 없는 곳이 ${gapO.length}칸</b> 있어요.`+(lastO.length?` 그중 <b>${lastO.length}칸은 나무 그늘마저 서울에서 가장 적은 축</b>이라, 쉼터가 닫히면 기댈 곳이 없어요.`:'')+(p.weak?weakTxt:'')}
     else if(hs>=.3&&p.weak){lvl='덥고, 취약한 이웃이 많아요';msg=`동 면적의 ${Math.round(100*hs)}%가 서울에서 가장 뜨거운 20%에 속해요.`+weakTxt}
     else if(both.length){lvl='살펴볼 만해요';msg=`뜨겁고 어르신 비율이 높은 곳이 ${both.length}칸 있지만, 모두 걸어갈 만한 거리에 누구나 쓸 수 있는 쉼터가 있어요.`+(p.weak?weakTxt:'')}
     else if(hs>=.3){lvl='더운 동네예요';msg=`동 면적의 ${Math.round(100*hs)}%가 서울에서 가장 뜨거운 20%에 속해요. 다만 어르신 비율이 아주 높은 곳은 아니에요.`}
@@ -395,7 +392,7 @@ if(m)document.getElementById('demo').scrollIntoView();
     lgd.style.display=on30?'flex':'none';if(on30){lay.push(OV[ov][0].addTo(fm));lgd.innerHTML=OV[ov][1].map(x=>`<div><i style="background:${x[0]}"></i>${x[1]}</div>`).join('')}
     lay.push(L.geoJSON(f,{style:sty}).addTo(fm));
     lay.push(L.geoJSON({type:'FeatureCollection',features:f.cells.filter(c=>c.properties.hot||(on30&&c.properties.both))},{renderer:FR,style:c=>{const q=c.properties,g=q.both&&q.sh33o===0;
-      return on30?{color:g?'#1d2a30':(q.both?'#7a1f12':'#fff'),weight:g?2.5:(q.both?2:.8),fill:false}:{color:g?'#1d2a30':'#fff',weight:g?2:.8,fillColor:q.both?'#7a1f12':'#f1b29c',fillOpacity:q.both?.85:.6}}}).bindTooltip(l=>{const q=l.feature.properties;return `지표면온도 ${q.lst}℃${q.lst_lo!=null?' (칸 안 30m: '+q.lst_lo+'~'+q.lst_hi+'℃)':''}${q.green!=null?' · 나무·풀 '+Math.round(q.green*100)+'%':''}<br>00시 65세 이상 ${q.old}명 / 전체 ${q.all}명${q.ratio!=null?' ('+q.ratio+'%)':''}<br>주변 3×3 쉼터 ${q.sh33}곳 (누구나 이용 ${q.sh33o}곳)`}).addTo(fm));
+      const gc=q.bare?'#e0362c':'#1d2a30';return on30?{color:g?gc:(q.both?'#7a1f12':'#fff'),weight:g?3:(q.both?2:.8),fill:false}:{color:g?gc:'#fff',weight:g?(q.bare?3:2):.8,fillColor:q.both?'#7a1f12':'#f1b29c',fillOpacity:q.both?.85:.6}}}).bindTooltip(l=>{const q=l.feature.properties;return `지표면온도 ${q.lst}℃${q.lst_lo!=null?' (칸 안 30m: '+q.lst_lo+'~'+q.lst_hi+'℃)':''}${q.green!=null?' · 나무·풀 '+Math.round(q.green*100)+'%':''}<br>00시 65세 이상 ${q.old}명 / 전체 ${q.all}명${q.ratio!=null?' ('+q.ratio+'%)':''}<br>주변 3×3 쉼터 ${q.sh33}곳 (누구나 이용 ${q.sh33o}곳)`}).addTo(fm));
     const b=f.bb,pad=.006,near=SHS.filter(s=>{const[x,y]=s.geometry.coordinates;return x>b[0]-pad&&x<b[2]+pad&&y>b[1]-pad&&y<b[3]+pad});
     lay.push(L.geoJSON({type:'FeatureCollection',features:near},{pointToLayer:(s,ll)=>L.circleMarker(ll,{renderer:FR,radius:4.5,weight:1,color:'#fff',fillColor:s.properties.open?'#0f8a6a':'#e39a7e',fillOpacity:1})
       .bindTooltip(`${s.properties.n}<br>${clean(s.properties.t)} · ${s.properties.h}`)}).addTo(fm));
