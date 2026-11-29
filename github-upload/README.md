@@ -5,7 +5,7 @@
 **연구 질문**: 폭염 취약성이 높은 곳에, 어르신이 실제로 기댈 수 있는 대응역량이 있는가?
 - RQ1 (위험이 겹치는 곳) 노출(지표면온도)과 민감도(65세 이상 비율)가 동시에 높은 곳은? → 327칸
 - RQ2 (제도적 대응) 그곳에서 걸어갈 거리(주변 3×3)에 누구나 쓸 수 있는 쉼터가 있는가? → 목록상 3칸, 실제 47칸이 사각지대
-- RQ3 (마지노선) 쉼터가 닿지 않는 그곳에, 언제든 쓸 수 있는 나무 그늘(녹지)은 있는가? → 19칸은 녹지마저 하위 20%
+- RQ3 (마지노선) 쉼터가 닿지 않는 그곳에, 언제든 쓸 수 있는 나무 그늘(녹지)은 있는가? → 19칸은 녹지마저 하위 20% (칸 평균 NDVI 0.258 이하)
 
 분석틀: 노출·민감도·대응역량(IPCC 2007; Reid et al. 2009). 상위 20% 분위 중첩(가중치 없음). 사이트: 분석 지도(index.html, 문제→질문→방법→결과→결론), 1부 이야기(story.html), 방법·검증(methods.html: 분석틀·정의·강건성·한계·참고문헌)
 
@@ -37,7 +37,7 @@
   - `08_update_heat_pop.py` `site/data/heat_pop.js`의 취약성을 7월 31일 평균 고령 비율로 갱신(old·all·ratio·old14)
   - `09_ratio_compare.py` 머릿수 기준 vs 비율 기준(최소 인구 50·100·200명) 비교
   - `10_lst30_detail.py` 30m 지표면온도로 250m 칸 안의 온도 차이 집계(`lst30_summary.csv`, `lst30_cells.csv`), 지도용 `site/data/lst30.png` (입력: GEE `Seoul_LST_Summer2026.tif`, 저장소 밖)
-  - `11_ndvi_detail.py` 30m NDVI로 격자별 녹지(NDVI 0.4 이상 화소 비율) 집계(`ndvi_summary.csv`, `ndvi_cells.csv`), 지도용 `site/data/ndvi30.png` (입력: GEE `Seoul_NDVI_Summer2026.tif`, `gee/seoul_ndvi_tree_summer2026.js`)
+  - `11_ndvi_detail.py` 30m NDVI로 격자별 녹지(NDVI 0.4 이상 화소 비율) 집계. 판정 기준은 칸 평균 NDVI 하위 20%(0.258 이하, `bare`), 설명용으로 NDVI 0.4 이상 화소 비율(`green`)(`ndvi_summary.csv`, `ndvi_cells.csv`), 지도용 `site/data/ndvi30.png` (입력: GEE `Seoul_NDVI_Summer2026.tif`, `gee/seoul_ndvi_tree_summer2026.js`)
   - `tiffread.py` GEE GeoTIFF(LZW) 읽기 (rasterio 없이)
   - 실행 순서(외부 GIS 라이브러리 불필요): `06 <요약폴더> <원자료들>` → `07 . <요약폴더>` → `08 .` → `09 . <요약폴더>` → `04 .` → `05 .`
 
