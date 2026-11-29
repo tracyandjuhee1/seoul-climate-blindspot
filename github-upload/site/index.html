@@ -94,7 +94,7 @@ footer{margin-top:48px;padding:22px 0 36px;border-top:1px solid var(--line);font
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><span><b>기후위기의 사각지대</b> · 스마트도시데이터분석 기말 프로젝트</span><span><a href="proposal.pdf" target="_blank">제안서 PDF</a><a href="proposal.html">제안서 웹 버전</a></span></div></header>
+<header class="top"><div class="wrap"><span><b>기후위기의 사각지대</b> · 스마트도시데이터분석 기말 프로젝트</span><span><a href="story.html">1부 이야기: 세 번 숨는 사람들</a><a href="proposal.pdf" target="_blank">제안서 PDF</a><a href="proposal.html">제안서 웹 버전</a></span></div></header>
 
 <div class="hero"><div class="wrap">
   <div class="k">HEAT VULNERABILITY &amp; COOLING SHELTERS · SEOUL 250m GRID</div>
@@ -361,7 +361,10 @@ if(m)document.getElementById('demo').scrollIntoView();
     document.getElementById('fs').innerHTML=sl.length?sl.map(s=>`<div>${s.properties.open?'🟢':'🟠'} ${s.properties.n}<br><span>${clean(s.properties.t)} · ${s.properties.h}</span></div>`).join(''):'<div>동 안에 등록된 무더위쉼터가 없어요.</div>';
   }
   sg.onchange=fillDong;sd.onchange=show;
-  sg.value='종로구';fillDong();sd.value=DG.find(f=>f.properties.dong==='창신1동').properties.code;show();
+  const hm=decodeURIComponent(location.hash).match(/finder=([^/]+)\/(.+)/);
+  const pick=(hm&&DG.find(f=>f.properties.gu===hm[1]&&f.properties.dong===hm[2]))||DG.find(f=>f.properties.dong==='창신1동');
+  sg.value=pick.properties.gu;fillDong();sd.value=pick.properties.code;show();
+  if(hm)document.getElementById('finder').scrollIntoView();
 })();
 
 </script>
