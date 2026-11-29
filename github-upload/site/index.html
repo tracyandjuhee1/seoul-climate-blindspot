@@ -121,6 +121,7 @@ footer{margin-top:48px;padding:22px 0 36px;border-top:1px solid var(--line);font
         <button data-s="1" class="on"><b>1</b>위험: 어디가 위험한가?</button>
         <button data-s="2"><b>2</b>취약성: 누가 더 취약한가?</button>
         <button data-s="3"><b>3</b>시설 확인: 주변에 시설이 있는가?</button>
+        <button data-s="4" id="st4"><b>+</b>보완: 사람이 적어서 빠진 동네는?</button>
       </div>
       <div class="desc" id="desc"></div>
       <div class="legend" id="lg"></div>
@@ -181,6 +182,7 @@ footer{margin-top:48px;padding:22px 0 36px;border-top:1px solid var(--line);font
 <script src="data/evac.js"></script>
 <script src="data/shelter.js"></script>
 <script src="data/heat_pop.js"></script>
+<script src="data/dong.js"></script>
 <script>
 const map=L.map('map',{preferCanvas:true,zoomSnap:.25}).setView([37.5565,126.99],10.75);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19,className:'gray'}).addTo(map);
@@ -202,6 +204,14 @@ function gapCells(){return L.geoJSON(D.flood_cells,{renderer:R,filter:f=>f.prope
   style:{color:'#e0362c',weight:2,fill:true,fillColor:'#1d4f8a',fillOpacity:.85}})}
 function evacLayer(){return L.geoJSON(D.evac,{renderer:R,filter:f=>!(outOnly&&f.properties.inz),pointToLayer:(f,ll)=>L.circleMarker(ll,{renderer:R,radius:3.2,weight:1,color:'#fff',fillColor:f.properties.inz?'#9aa5a8':'#0f8a6a',fillOpacity:1}).bindTooltip(f.properties.n)})}
 function shelterLayer(){return L.geoJSON(D.shelter,{renderer:R,filter:f=>!(outOnlyHeat&&!f.properties.open),pointToLayer:(f,ll)=>L.circleMarker(ll,{renderer:R,radius:2.6,weight:.6,color:'#fff',fillColor:f.properties.open?'#0f8a6a':'#e39a7e',fillOpacity:.95}).bindTooltip(f.properties.n+' · '+f.properties.t+'<br>'+f.properties.h)})}
+const DS=D.dong_stats,HW=new Set(DS.hot_weak_ids);
+const dc=p=>p.recip_top&&p.solo_top?'#5b3a8c':p.recip_top||p.solo_top?'#a993cf':'#ffffff';
+const dtip=l=>{const p=l.feature.properties;return `<b>${p.gu} ${p.dong}</b><br>주민등록인구 ${p.pop.toLocaleString()}명<br>수급자 ${p.recip.toLocaleString()}명 (100명당 ${p.recip_r??'-'})<br>독거노인 ${p.solo.toLocaleString()}명 (100명당 ${p.solo_r??'-'})<br>고온 격자 ${p.hot}/${p.cells}칸`};
+const L_dong=L.geoJSON(D.dong,{renderer:R,style:f=>({color:'#6b5a86',weight:.6,fillColor:dc(f.properties),fillOpacity:f.properties.weak?.55:.15})}).bindTooltip(dtip,{sticky:true});
+function hotWeak(){return L.geoJSON(D.heat_pop,{renderer:R,filter:f=>HW.has(f.properties.CELL_ID),
+  style:f=>{const gap=(outOnlyHeat?f.properties.sh33o:f.properties.sh33)===0;return{color:'#1d2a30',weight:gap?2:0,fill:true,fillColor:'#d4553a',fillOpacity:.85}}}).bindTooltip(tip)}
+function jjLayer(){return L.layerGroup(DS.jjokbang.map(j=>L.circleMarker([j.lat,j.lon],{radius:7,weight:2,color:'#fff',fillColor:'#f2c14e',fillOpacity:1})
+  .bindTooltip(`<b>${j.name} 쪽방촌</b> → ${j.dong}<br>수급자 100명당 ${j.recip_r} ${j.recip_top?'(상위 20%)':''}<br>독거노인 100명당 ${j.solo_r} ${j.solo_top?'(상위 20%)':''}`)))}
 let cur=[];function clear(){cur.forEach(l=>map.removeLayer(l));cur=[]}function add(l){l.addTo(map);cur.push(l)}
 let hz='flood',st=1;
 const T={
@@ -218,7 +228,9 @@ const T={
   2:{t:'더운 곳 중 고령 생활인구가 많은 곳',live:1,d:'고온 상위 20% 격자(2,024칸) 중 00시 65세 이상 생활인구도 상위 20%(격자당 441명 이상)인 곳은 <b>649칸</b>이다. 생활인구는 2026년 7월 20~26일 7일 평균(완성본은 6~8월 92일), ‘*’로 가려진 값은 0으로 두어 실제보다 조금 적게 잡힌다.',say:'“위험한 지역 중에서도 더 주의해서 살펴볼 곳을 찾습니다.”',
      lg:[['#f1b29c','고온 상위 20%'],['#7a1f12','고온 + 고령 생활인구 상위 20% (649칸)']]},
   3:{t:'그 주변에 무더위쉼터가 있을까?',live:1,d:'',say:'“이런 지역 주변에 쉼터가 있는지, 실제로 누구나 쓸 수 있는 쉼터인지 확인합니다.”',
-     lg:[['#0f8a6a','누구나 이용 가능한 쉼터 (1,185개)','dot'],['#e39a7e','회원이용시설 (경로당 등, 2,751개)','dot'],['#7a1f12','고온 + 고령 상위 격자'],['#1d2a30','주변 3×3에 쉼터 없음 (검은 테두리)']]}}
+     lg:[['#0f8a6a','누구나 이용 가능한 쉼터 (1,185개)','dot'],['#e39a7e','회원이용시설 (경로당 등, 2,751개)','dot'],['#7a1f12','고온 + 고령 상위 격자'],['#1d2a30','주변 3×3에 쉼터 없음 (검은 테두리)']]},
+  4:{t:'사람이 적어서 빠진 동네',live:1,d:'',say:'“고령인구 머릿수로는 잡히지 않던 쪽방촌 같은 곳을, 수급자·독거노인 비율로 다시 찾습니다.”',
+     lg:[['#5b3a8c','수급자·독거노인 비율 둘 다 상위 20%'],['#a993cf','둘 중 하나만 상위 20%'],['#d4553a','그 동 안의 고온 상위 20% 격자'],['#1d2a30','주변 3×3에 쉼터 없음 (검은 테두리)'],['#f2c14e','쪽방촌 5곳 (대략 위치)','dot']]}}
 };
 function render(){
   clear();const c=T[hz][st];
@@ -230,11 +242,14 @@ function render(){
     d=`이재민임시주거시설 1,094개(실제 위치, 원자료 1,100건 중 좌표 오류·테스트 행 6건 제외). 면적비율 상위 20% 격자 665칸 중 <b>주변 3×3 격자에 시설이 없는 곳은 ${n}칸</b>${outOnly?' (침수예상구역 밖 시설만 셀 때)':''}이다. 회색 점 146개는 시설 자체가 침수예상구역 안에 있다.`}
   if(hz==='heat'&&st===3){const n=D.heat_pop.features.filter(f=>f.properties.both&&(outOnlyHeat?f.properties.sh33o:f.properties.sh33)===0).length;
     d=`무더위쉼터 3,936개의 실제 위치. 고온·고령 상위 격자 649칸 중 <b>주변 3×3 격자에 쉼터가 없는 곳은 ${n}칸</b>${outOnlyHeat?' (누구나 이용 가능한 쉼터만 셀 때)':''}이다. 쉼터의 70%(2,751개)가 경로당 등 회원이용시설이라, 비교안을 켜면 빈 곳이 4칸에서 87칸으로 늘어난다.`}
+  if(hz==='heat'&&st===4){const n=D.heat_pop.features.filter(f=>HW.has(f.properties.CELL_ID)&&(outOnlyHeat?f.properties.sh33o:f.properties.sh33)===0).length;
+    const caught=DS.jjokbang.filter(j=>j.recip_top||j.solo_top).length;
+    d=`2단계는 격자당 고령인구 <b>머릿수</b>로 골라서, 사람이 적은 쪽방촌 주변은 대부분 빠졌다. 그래서 행정동 426곳의 <b>주민 100명당 기초생활수급자</b>(상위 20%: ${DS.q_recip}명 이상)와 <b>주민 100명당 독거노인</b>(상위 20%: ${DS.q_solo}명 이상)을 보완 지표로 썼다. 둘 중 하나라도 상위 20%인 ‘취약 동’은 ${DS.weak}곳이다. 그 안의 고온 격자는 ${DS.hot_weak}칸이고, 그중 <b>주변 3×3에 쉼터가 없는 곳은 ${n}칸</b>${outOnlyHeat?' (누구나 이용 가능한 쉼터만 셀 때)':''}이다. 쪽방촌 5곳 중 ${caught}곳이 취약 동으로 잡혔다(영등포동은 동이 커서 비율이 희석됨). 자료: 2025 서울시 기본통계(수급자·독거노인), 2025 주민등록인구. 동 안의 모든 격자에 같은 값을 준다는 한계가 있다.`}
   document.getElementById('desc').innerHTML=`<h4>${c.t}</h4>${badge}<div style="margin-top:6px">${d}</div><div class="say">${c.say}</div>`;
   document.getElementById('lg').innerHTML=c.lg.map(x=>`<div><i class="${x[2]||''}" style="background:${x[0]};${x[1].includes('테두리')?'background:#fff;border:2px solid '+x[0]:''}"></i>${x[1]}</div>`).join('');
   const ow=document.getElementById('optw'),o=document.getElementById('opt');
   if(hz==='flood'&&st===3){ow.style.display='flex';document.getElementById('optl').textContent='침수예상구역 밖 시설만 세기 (비교안)';o.checked=outOnly}
-  else if(hz==='heat'&&st===3){ow.style.display='flex';document.getElementById('optl').textContent='누구나 이용 가능한 쉼터만 보기 (비교안)';o.checked=outOnlyHeat}
+  else if(hz==='heat'&&st>=3){ow.style.display='flex';document.getElementById('optl').textContent='누구나 이용 가능한 쉼터만 보기 (비교안)';o.checked=outOnlyHeat}
   else ow.style.display='none';
   const ph=document.getElementById('ph');
   if(c.live===0){ph.style.display='flex';document.getElementById('phd').innerHTML=`<strong>${c.ph}</strong>${c.phd}`}else ph.style.display='none';
@@ -246,12 +261,14 @@ function render(){
     if(st===1)add(L_lst);
     if(st===2)add(L_pop);
     if(st===3){add(L_popTop);add(heatGap());add(shelterLayer())}
+    if(st===4){add(L_dong);add(hotWeak());add(jjLayer())}
   }
+  document.getElementById('st4').style.display=hz==='heat'?'':'none';
 }
 document.querySelectorAll('#hz button').forEach(b=>b.onclick=()=>{hz=b.dataset.h;st=1;render()});
 document.querySelectorAll('#st button').forEach(b=>b.onclick=()=>{st=+b.dataset.s;render()});
 document.getElementById('opt').onchange=e=>{if(hz==='flood')outOnly=e.target.checked;else outOnlyHeat=e.target.checked;render()};
-const m=location.hash.match(/(heat|flood)-(\d)/);if(m){hz=m[1];st=+m[2]}
+const m=location.hash.match(/(heat|flood)-(\d)/);if(m&&m[1]==='flood'&&m[2]==='4')m[2]='3';if(m){hz=m[1];st=+m[2]}
 render();
 if(m)document.getElementById('demo').scrollIntoView();
 </script>
