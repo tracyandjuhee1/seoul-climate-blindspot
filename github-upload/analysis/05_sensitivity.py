@@ -53,13 +53,15 @@ print('3×3 쉼터 수 일치:', sum(near(c, SH[False], 1) == c['sh33'] for c in
 def qv(vals, p): v = sorted(vals); return v[int(math.ceil((1-p)*len(v)))-1]   # 상위 p 경계값
 # 공개 파일의 값은 반올림돼 있어(온도 0.1℃, 인구 1명) 경계에서 동점이 생긴다.
 # 그래서 상위 20%는 02·03번이 원값으로 정한 hot·top20 표시를 그대로 쓰고, 10·30%는 순위로 위에서부터 자른다.
+# (11.30) 취약성은 고령 '비율'(ratio, %) 기준. 비율은 00시 전체 인구 100명 이상인 칸에만 있다(08번).
 def top_ids(key, p):
     if p == 0.2: return {c['CELL_ID'] for c in cells if c['hot' if key == 'lst' else 'top20']}
-    n = round(p*len(cells)); return {c['CELL_ID'] for c in sorted(cells, key=lambda c: -c[key])[:n]}
+    pool = [c for c in cells if c.get(key) is not None]
+    n = round(p*len(pool)); return {c['CELL_ID'] for c in sorted(pool, key=lambda c: -c[key])[:n]}
 rows = []; base = None
 for p in (0.1, 0.2, 0.3):
-    H, O = top_ids('lst', p), top_ids('old', p)
-    ql = min(c['lst'] for c in cells if c['CELL_ID'] in H); qo = min(c['old'] for c in cells if c['CELL_ID'] in O)
+    H, O = top_ids('lst', p), top_ids('ratio', p)
+    ql = min(c['lst'] for c in cells if c['CELL_ID'] in H); qo = min(c['ratio'] for c in cells if c['CELL_ID'] in O)
     both = [c for c in cells if c['CELL_ID'] in H and c['CELL_ID'] in O]
     for r, nm in ((1, '3×3 (약 750m)'), (2, '5×5 (약 1.25km)')):
         # 3×3은 03번이 원좌표로 센 값(sh33·sh33o)을 쓴다. 공개 파일의 쉼터 좌표는 반올림돼 격자 경계에서 48칸이 1개씩 달라진다
@@ -67,7 +69,7 @@ for p in (0.1, 0.2, 0.3):
         no = (lambda c: c['sh33o']) if r == 1 else (lambda c: near(c, SH[True], r))
         gap_all = {c['CELL_ID'] for c in both if na(c) == 0}
         gap_open = {c['CELL_ID'] for c in both if no(c) == 0}
-        rows.append(dict(top=f'{int(p*100)}%', lst_cut=round(ql, 1), old_cut=round(qo), nb=nm, both=len(both),
+        rows.append(dict(top=f'{int(p*100)}%', lst_cut=round(ql, 1), old_cut=qo, nb=nm, both=len(both),
                          gap_all=len(gap_all), gap_open=len(gap_open), _ids=gap_open))
         if p == 0.2 and r == 1: base = rows[-1]
 # 기준 결과(상위 20%·3×3, 누구나 쓰는 쉼터)의 사각지대 격자가 다른 설정에서도 남는 비율
@@ -76,7 +78,7 @@ for r in rows:
 print('기준값(20%·3×3):', base['both'], base['gap_all'], base['gap_open'])
 
 # 취약 동(수급자·독거노인 비율) 기준 민감도: 쪽방촌 5곳이 몇 곳 잡히나
-dp = [f['properties'] for f in dong]; js = load('dong_stats')['jjokbang'] if False else None
+dp = [f['properties'] for f in dong]
 t = open(f'{S}/dong.js', encoding='utf-8').read(); ds = json.JSONDecoder().raw_decode(t[t.index('D["dong_stats"]=')+16:])[0]
 jjd = {(j['gu'], j['dong']) for j in ds['jjokbang']}
 weak_rows = []
@@ -88,13 +90,14 @@ for p in (0.1, 0.2, 0.3):
 
 with open(f'{A}/sensitivity.csv', 'w', encoding='utf-8-sig', newline='') as fo:
     w = csv.writer(fo, lineterminator='\n')
-    w.writerow(['구분', '상위', '지표면온도 경계(℃)', '고령인구 경계(명)', '주변 범위', '고온+고령 격자', '쉼터 없음(전체)', '쉼터 없음(누구나 이용)', '기준 사각지대 중 남는 칸'])
+    w.writerow(['구분', '상위', '지표면온도 경계(℃)', '고령 비율 경계(%)', '주변 범위', '고온+고령 격자', '쉼터 없음(전체)', '쉼터 없음(누구나 이용)', '기준 사각지대 중 남는 칸'])
     for r in rows: w.writerow(['격자', r['top'], r['lst_cut'], r['old_cut'], r['nb'], r['both'], r['gap_all'], r['gap_open'], r['keep_base']])
     w.writerow([]); w.writerow(['구분', '상위', '수급자 100명당 경계', '독거노인 100명당 경계', '취약 동 수', '쪽방촌 포함'])
     for r in weak_rows: w.writerow(['행정동', r['top'], r['recip_cut'], r['solo_cut'], r['weak'], r['jjok']])
 for r in rows: r.pop('_ids')
 import os
-pop = list(csv.DictReader(open(f'{A}/pop_month_compare.csv', encoding='utf-8-sig'))) if os.path.exists(f'{A}/pop_month_compare.csv') else []   # 07번 결과(기간·시간대 비교)
-open(f'{S}/sens.js', 'w', encoding='utf-8').write('window.D=window.D||{};D["sens"]=' + json.dumps(dict(grid=rows, dong=weak_rows, pop=pop), ensure_ascii=False) + ';')
+rd = lambda n: list(csv.DictReader(open(f'{A}/{n}', encoding='utf-8-sig'))) if os.path.exists(f'{A}/{n}') else []
+pop = rd('pop_month_compare.csv'); ratio_cmp = rd('ratio_compare.csv')   # 07번(기간·시간대), 09번(머릿수 vs 비율)
+open(f'{S}/sens.js', 'w', encoding='utf-8').write('window.D=window.D||{};D["sens"]=' + json.dumps(dict(grid=rows, dong=weak_rows, pop=pop, ratio=ratio_cmp), ensure_ascii=False) + ';')
 for r in rows: print(r)
 for r in weak_rows: print(r)
