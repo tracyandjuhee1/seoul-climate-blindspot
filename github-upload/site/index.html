@@ -135,6 +135,7 @@ footer{margin-top:48px;padding:22px 0 36px;border-top:1px solid var(--line);font
         <button data-s="1" class="on"><b>1</b>위험: 어디가 뜨거운가?</button>
         <button data-s="2"><b>2</b>취약성: 누가 더 취약한가?</button>
         <button data-s="3"><b>3</b>쉼터 확인: 주변에 쉼터가 있는가?</button>
+        <button data-s="5"><b>3+</b>녹지 확인: 나무 그늘은 있는가? (NDVI)</button>
         <button data-s="4" id="st4"><b>+</b>보완: 혼자 살거나 형편이 어려운 이웃은?</button>
       </div>
       <div class="desc" id="desc"></div>
@@ -277,6 +278,8 @@ const T={
      lg:[['#f1b29c','고온 상위 20%'],['#7a1f12',`고온 + 고령 비율 상위 20% (${D.heat_stats.both}칸)`]]},
   3:{t:'그 주변에 무더위쉼터가 있을까?',live:1,d:'',say:'“이런 지역 주변에 쉼터가 있는지, 실제로 누구나 쓸 수 있는 쉼터인지 확인합니다.”',
      lg:[['#0f8a6a','누구나 이용 가능한 쉼터 (1,185개)','dot'],['#e39a7e','회원이용시설 (경로당 등, 2,751개)','dot'],['#7a1f12','고온 + 고령 상위 격자'],['#1d2a30','주변 3×3에 쉼터 없음 (검은 테두리)']]},
+  5:{t:'나무 그늘은 있을까? (위성 NDVI)',live:1,d:'',say:'“쉼터뿐 아니라 동네에 나무와 풀이 있는지도 위성으로 확인합니다.”',
+     lg:[['#1f6b2a','NDVI 0.6 이상 (숲)'],['#9ccf8a','0.4~0.5 (나무·풀)'],['#efe3c2','0.2~0.3'],['#8c6d31','0.1 미만 (건물·도로)'],['#7a1f12','고온 + 고령 비율 상위 격자 (테두리)'],['#1d2a30','그중 누구나 쓰는 쉼터 없음 (굵은 테두리)']]},
   4:{t:'비율로도 안 보이는 이웃',live:1,d:'',say:'“어르신 비율만으로는 보이지 않는 저소득·독거 동네를, 수급자·독거노인 비율로 다시 찾습니다.”',
      lg:[['#5b3a8c','수급자·독거노인 비율 둘 다 상위 20%'],['#a993cf','둘 중 하나만 상위 20%'],['#d4553a','그 동 안의 고온 상위 20% 격자'],['#1d2a30','주변 3×3에 쉼터 없음 (검은 테두리)'],['#f2c14e','쪽방촌 5곳 (대략 위치)','dot']]}}
 };
@@ -290,10 +293,12 @@ function render(){
   if(hz==='heat'&&st===4){const n=D.heat_pop.features.filter(f=>HW.has(f.properties.CELL_ID)&&(outOnlyHeat?f.properties.sh33o:f.properties.sh33)===0).length;
     const caught=DS.jjokbang.filter(j=>j.recip_top||j.solo_top).length;
     d=`2단계의 고령 비율은 어르신이 얼마나 사는지만 보고, 그분들이 혼자 사는지·생계가 어려운지는 알려주지 않는다. 00시 인구 100명 미만인 칸은 아예 빠진다. 그래서 행정동 426곳의 <b>주민 100명당 기초생활수급자</b>(상위 20%: ${DS.q_recip}명 이상)와 <b>주민 100명당 독거노인</b>(상위 20%: ${DS.q_solo}명 이상)을 보완 지표로 썼다. 둘 중 하나라도 상위 20%인 ‘취약 동’은 ${DS.weak}곳이다. 그 안의 고온 격자는 ${DS.hot_weak}칸이고, 그중 <b>주변 3×3에 쉼터가 없는 곳은 ${n}칸</b>${outOnlyHeat?' (누구나 이용 가능한 쉼터만 셀 때)':''}이다. 쪽방촌 5곳 중 ${caught}곳이 취약 동으로 잡혔다(영등포동은 동이 커서 비율이 희석됨). 자료: 2025 서울시 기본통계(수급자·독거노인), 2025 주민등록인구. 동 안의 모든 격자에 같은 값을 준다는 한계가 있다.`}
+  if(st===5){const N=D.ndvi30,a=N.summary[0],b=N.summary[2],c=N.summary[3];
+    d=`Landsat 8/9 위성의 2026년 여름 식생지수(NDVI, 30m). 초록이 짙을수록 나무·풀이 많다. 서울 격자는 칸 안의 절반(${a['녹지화소비율_중앙값']}%)이 나무·풀이지만, 고온+고령 비율 상위 ${b['격자']}칸은 <b>${b['녹지화소비율_중앙값']}%</b>뿐이다. 주변에 누구나 쓰는 쉼터가 없는 ${c['격자']}칸 중 <b>${N.triple}칸</b>은 녹지도 서울 하위 20%다. NDVI와 지표면온도의 상관계수는 ${N.r}.`}
   document.getElementById('desc').innerHTML=`<h4>${c.t}</h4>${badge}<div style="margin-top:6px">${d}</div><div class="say">${c.say}</div>`;
   document.getElementById('lg').innerHTML=c.lg.map(x=>`<div><i class="${x[2]||''}" style="background:${x[0]};${x[1].includes('테두리')?'background:#fff;border:2px solid '+x[0]:''}"></i>${x[1]}</div>`).join('');
   const ow=document.getElementById('optw'),o=document.getElementById('opt');
-  if(st>=3){ow.style.display='flex';document.getElementById('optl').textContent='누구나 이용 가능한 쉼터만 보기 (비교안)';o.checked=outOnlyHeat}
+  if(st===3||st===4){ow.style.display='flex';document.getElementById('optl').textContent='누구나 이용 가능한 쉼터만 보기 (비교안)';o.checked=outOnlyHeat}
   else ow.style.display='none';
   const ph=document.getElementById('ph');
   if(c.live===0){ph.style.display='flex';document.getElementById('phd').innerHTML=`<strong>${c.ph}</strong>${c.phd}`}else ph.style.display='none';
@@ -302,11 +307,14 @@ function render(){
     if(st===2)add(L_pop);
     if(st===3){add(L_popTop);add(heatGap());add(shelterLayer())}
     if(st===4){add(L_dong);add(hotWeak());add(jjLayer())}
+    if(st===5){add(L.imageOverlay('data/ndvi30.png',D.ndvi30.bounds,{opacity:.9,interactive:false}));
+      add(L.geoJSON(D.heat_pop,{renderer:R,filter:f=>f.properties.both,style:f=>{const g=f.properties.sh33o===0;return{color:g?'#1d2a30':'#7a1f12',weight:g?2.5:1.5,fill:true,fillOpacity:0}}})
+        .bindTooltip(l=>{const q=l.feature.properties;return tip(l)+'<br>칸 안 나무·풀 '+(q.green!=null?Math.round(q.green*100)+'%':'-')}))}
   }
 }
 document.querySelectorAll('#st button').forEach(b=>b.onclick=()=>{st=+b.dataset.s;render()});
 document.getElementById('opt').onchange=e=>{outOnlyHeat=e.target.checked;render()};
-const m=location.hash.match(/heat-(\d)/);if(m)st=Math.min(4,+m[1]);
+const m=location.hash.match(/heat-(\d)/);if(m)st=Math.min(5,+m[1]);
 render();
 (function(){const G=D.sens.grid,W=D.sens.dong;
   document.getElementById('sens').innerHTML='<tr><th>상위</th><th>경계 (지표면온도 · 고령 비율)</th><th>주변</th><th>고온+고령 격자</th><th>쉼터 없음 (전체)</th><th>쉼터 없음 (누구나 이용)</th></tr>'+
