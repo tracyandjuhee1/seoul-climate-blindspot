@@ -11,6 +11,7 @@
 | ① 위험 | Landsat 8/9 지표면온도 (GEE, 2026.06~08) 상위 20% |
 | ② 취약성 | 00시 생활인구 중 65세 이상 비율 상위 20% (전체 100명 이상 칸) |
 | ③ 쉼터 | 무더위쉼터 3,936개 (누구나 이용 가능 1,185개) |
+| ③ 녹지 | 칸 안 나무·풀(NDVI 0.4 이상) 비율, 30m 위성 (대응역량) |
 | + 보완 | 주민 100명당 기초생활수급자·독거노인 상위 20% 행정동 |
 
 ## 현재 결과 (11.30, 취약성 = 고령 비율)
@@ -20,6 +21,8 @@
 - 기간·시간대(`analysis/pop_month_compare.csv`): 7일 → 31일로 늘려도 사각지대 44칸 중 39칸 유지, 14시 기준 370칸·45칸
 - 민감도(`analysis/sensitivity.csv`): 상위 10·20·30% 모두 회원제 쉼터를 빼면 빈 곳이 크게 늘어남(0→11, 3→47, 18→122칸). 5×5로 넓히면 0~16칸
 - 보완: 주민 100명당 수급자·독거노인 상위 20% 취약 동 116곳. 쪽방촌이 있는 동 5곳 중 4곳 포함
+- 250m 칸 안(30m): 칸 안 화소 온도 차이 중앙값 3.0℃(상위 10% 칸 6.6℃ 이상). 고온+고령 칸은 2.3℃로 고르게 뜨거움. 칸 전체는 고온이 아니지만 일부가 45℃ 이상인 고령 비율 상위 칸 10칸(`analysis/lst30_summary.csv`)
+- 녹지(NDVI 30m): 서울 격자는 칸 안 나무·풀 화소가 중앙값 50%, 고온+고령 칸은 6.9%. 사각지대 47칸 중 19칸은 녹지도 하위 20% (`analysis/ndvi_summary.csv`)
 - 사이트: 분석 지도(index.html), 1부 이야기(story.html), 동네 찾아보기(index.html#finder)
 
 ## 구성
@@ -36,6 +39,9 @@
   - `07_pop_month_compare.py` 기간(7일·31일)·‘*’ 처리·시간대(00시·14시)별 결과 비교 → `pop_month_compare.csv`, 격자별 7월 평균 `pop_month_cells.csv`
   - `08_update_heat_pop.py` `site/data/heat_pop.js`의 취약성을 7월 31일 평균 고령 비율로 갱신(old·all·ratio·old14)
   - `09_ratio_compare.py` 머릿수 기준 vs 비율 기준(최소 인구 50·100·200명) 비교
+  - `10_lst30_detail.py` 30m 지표면온도로 250m 칸 안의 온도 차이 집계(`lst30_summary.csv`, `lst30_cells.csv`), 지도용 `site/data/lst30.png` (입력: GEE `Seoul_LST_Summer2026.tif`, 저장소 밖)
+  - `11_ndvi_detail.py` 30m NDVI로 격자별 녹지(NDVI 0.4 이상 화소 비율) 집계(`ndvi_summary.csv`, `ndvi_cells.csv`), 지도용 `site/data/ndvi30.png` (입력: GEE `Seoul_NDVI_Summer2026.tif`, `gee/seoul_ndvi_tree_summer2026.js`)
+  - `tiffread.py` GEE GeoTIFF(LZW) 읽기 (rasterio 없이)
   - 실행 순서(외부 GIS 라이브러리 불필요): `06 <요약폴더> <원자료들>` → `07 . <요약폴더>` → `08 .` → `09 . <요약폴더>` → `04 .` → `05 .`
 
 ## 원자료 (용량·재배포 문제로 저장소에 포함하지 않음)
